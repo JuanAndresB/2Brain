@@ -1,0 +1,14 @@
+{
+  "showInlineTitle": true,
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00 Inbox",
+  "attachmentFolderPath": "_system/attachments",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "showUnsupportedFiles": false,
+  "trashOption": "local",
+  "propertiesInDocument": "visible",
+  "readableLineLength": true,
+  "strictLineBreaks": false
+}

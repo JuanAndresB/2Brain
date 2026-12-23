@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "2Brain - Fuente (Artículo)",
+  "behavior": "create",
+  "noteContentFormat": "> [!NOTE]\n> Archivo en `40 Sources/` (fuente inmutable). Destila tus propias conclusiones en `30 Atlas/` y enlázalas abajo.\n\n## Resumen en 3 puntos (tus palabras)\n1. \n2. \n3. \n\n## Conceptos / Notas Evergreen extraídas\n- \n\n---\n\n{{content}}",
+  "properties": [
+    {
+      "name": "type",
+      "value": "source",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "unread",
+      "type": "text"
+    },
+    {
+      "name": "source_type",
+      "value": "article",
+      "type": "text"
+    },
+    {
+      "name": "created",
+      "value": "{{date}}",
+      "type": "date"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "multitext"
+    },
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "up",
+      "value": "",
+      "type": "multitext"
+    },
+    {
+      "name": "tags",
+      "value": "clippings",
+      "type": "multitext"
+    },
+    {
+      "name": "rating",
+      "value": "",
+      "type": "number"
+    }
+  ],
+  "triggers": [],
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "40 Sources"
+}

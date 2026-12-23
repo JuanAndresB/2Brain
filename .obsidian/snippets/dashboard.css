@@ -1,0 +1,95 @@
+/* ==========================================================================
+   2Brain — Dashboard & Vault Polish (macOS + Windows, Dark & Light)
+   Uses Obsidian semantic CSS variables only; no external fonts or themes.
+   ========================================================================== */
+
+/* --- Wide, comfortable layout for notes with `cssclasses: [dashboard]` --- */
+.markdown-preview-view.dashboard,
+.markdown-source-view.dashboard {
+  --file-line-width: 1080px;
+}
+
+.dashboard .inline-title,
+.dashboard h1 {
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45em;
+}
+
+.dashboard h2 {
+  font-size: 1.15em;
+  font-weight: 650;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--background-modifier-border);
+  letter-spacing: -0.01em;
+}
+
+.dashboard h3 {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 1.1em;
+  margin-bottom: 0.45em;
+}
+
+.dashboard hr {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+  margin: 1.5em 0;
+  opacity: 0.6;
+}
+
+/* --- Subtle polish for callouts (command bar, weekly checklist, notes) --- */
+.callout {
+  border-radius: var(--radius-m, 8px);
+  border: 1px solid var(--background-modifier-border);
+  padding: 0.75em 1em;
+}
+
+.dashboard .callout[data-callout="abstract"] {
+  background-color: var(--background-secondary);
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+}
+
+.dashboard .callout[data-callout="abstract"] .callout-content p {
+  margin: 0.35em 0;
+  line-height: 1.7;
+}
+
+.dashboard .callout[data-callout="tip"] {
+  margin-bottom: 1.25em;
+}
+
+/* --- Subtle polish for embedded & standalone Obsidian Bases views --- */
+.dashboard .internal-embed.bases-embed,
+.dashboard .markdown-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  padding: 0.35em 0.6em;
+  background-color: var(--background-primary-alt, var(--background-secondary));
+  margin: 0.4em 0 1em 0;
+}
+
+.bases-view table,
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93em;
+}
+
+.bases-view th,
+.markdown-rendered th {
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  border-bottom: 1px solid var(--background-modifier-border-hover, var(--background-modifier-border));
+}
+
+.bases-view tbody tr:hover,
+.markdown-rendered tbody tr:hover {
+  background-color: var(--background-modifier-hover);
+}

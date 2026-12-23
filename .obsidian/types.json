@@ -1,0 +1,19 @@
+{
+  "types": {
+    "type": "text",
+    "status": "text",
+    "created": "date",
+    "updated": "date",
+    "due": "date",
+    "up": "multitext",
+    "tags": "tags",
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "area": "text",
+    "next_action": "text",
+    "source_type": "text",
+    "author": "multitext",
+    "url": "text",
+    "rating": "number"
+  }
+}

@@ -1,0 +1,102 @@
+filters:
+  and:
+    - '!file.inFolder("_system")'
+    - file.inFolder("30 Atlas")
+
+formulas:
+  dias_sin_tocar: 'if(updated, (today() - date(updated)).days.round(0), (now() - file.mtime).days.round(0))'
+
+properties:
+  file.name:
+    displayName: Nota
+  type:
+    displayName: Tipo
+  status:
+    displayName: Madurez
+  up:
+    displayName: Mapa (MOC)
+  created:
+    displayName: Creado
+  updated:
+    displayName: Actualizado
+  formula.dias_sin_tocar:
+    displayName: Días sin tocar
+
+views:
+  - type: table
+    name: "MOCs (Mapas)"
+    filters:
+      and:
+        - type == "moc"
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - updated
+    summaries:
+      file.name: Filled
+  - type: table
+    name: "Semillas (por madurar)"
+    filters:
+      and:
+        - status == "seed"
+    sort:
+      - property: created
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - up
+      - created
+      - formula.dias_sin_tocar
+    summaries:
+      file.name: Filled
+  - type: table
+    name: "Evergreen & TILs"
+    filters:
+      and:
+        - type != "moc"
+        - status != "seed"
+    groupBy:
+      property: note.type
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - up
+      - updated
+  - type: table
+    name: "Decisiones (ADRs)"
+    filters:
+      and:
+        - type == "adr"
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: created
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - up
+      - created
+  - type: table
+    name: "Huérfanas (sin MOC)"
+    filters:
+      and:
+        - type != "moc"
+        - '!up'
+    sort:
+      - property: created
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - created

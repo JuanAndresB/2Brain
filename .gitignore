@@ -1,0 +1,37 @@
+# ==============================================================================
+# Obsidian — Estado efímero / dependiente de cada máquina (NO sincronizar)
+# ==============================================================================
+.obsidian/workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/omnisearch/cache/
+.obsidian/plugins/*/cache/
+.obsidian/plugins/obsidian-git/obsidian_askpass.*
+.smart-env/
+
+# ==============================================================================
+# Sistemas Operativos (macOS y Windows)
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+
+# ==============================================================================
+# Editores, temporales y secretos
+# ==============================================================================
+*.tmp
+*.bak
+*.swp
+*~
+.env
+.env.*
+.trash/
+__pycache__/
+*.pyc

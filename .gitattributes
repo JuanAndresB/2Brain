@@ -1,0 +1,28 @@
+# ==============================================================================
+# Normalización de saltos de línea entre Windows (CRLF) y macOS (LF)
+# Evita diffs falsos y conflictos de merge al sincronizar por GitHub
+# ==============================================================================
+* text=auto eol=lf
+
+*.md text eol=lf
+*.base text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+
+# Archivos binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.mp3 binary
+*.mp4 binary
+*.mov binary

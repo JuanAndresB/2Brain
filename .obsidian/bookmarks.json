@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1766412000000,
+      "path": "Home.md",
+      "title": "Home (Dashboard)"
+    },
+    {
+      "type": "file",
+      "ctime": 1766412001000,
+      "path": "30 Atlas/MOC - Indice General.md",
+      "title": "MOC - Indice General"
+    },
+    {
+      "type": "folder",
+      "ctime": 1766412002000,
+      "path": "00 Inbox",
+      "title": "00 Inbox"
+    },
+    {
+      "type": "folder",
+      "ctime": 1766412002500,
+      "path": "90 Agent-Inbox",
+      "title": "90 Agent-Inbox (IA)"
+    },
+    {
+      "type": "file",
+      "ctime": 1766412003000,
+      "path": "GUIA_DE_USO.md",
+      "title": "Guia de Uso"
+    },
+    {
+      "type": "file",
+      "ctime": 1766412003500,
+      "path": "AGENTS.md",
+      "title": "AGENTS (Contrato IA)"
+    },
+    {
+      "type": "group",
+      "ctime": 1766412004000,
+      "title": "Vistas (Bases)",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1766412005000,
+          "path": "_system/bases/Inbox.base"
+        },
+        {
+          "type": "file",
+          "ctime": 1766412006000,
+          "path": "_system/bases/Projects.base"
+        },
+        {
+          "type": "file",
+          "ctime": 1766412007000,
+          "path": "_system/bases/Areas.base"
+        },
+        {
+          "type": "file",
+          "ctime": 1766412008000,
+          "path": "_system/bases/Atlas.base"
+        },
+        {
+          "type": "file",
+          "ctime": 1766412009000,
+          "path": "_system/bases/Sources.base"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "autoPullOnBoot": true,
+  "pullBeforePush": true,
+  "autoSaveInterval": 10,
+  "gitPath": ""
+}

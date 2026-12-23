@@ -1,0 +1,72 @@
+filters:
+  and:
+    - '!file.inFolder("_system")'
+    - file.ext == "md"
+
+formulas:
+  dias_abierta: 'if(created, (today() - date(created)).days.round(0), (now() - file.ctime).days.round(0))'
+
+properties:
+  file.name:
+    displayName: Nota
+  type:
+    displayName: Tipo
+  status:
+    displayName: Estado
+  created:
+    displayName: Creado
+  formula.dias_abierta:
+    displayName: Días abierta
+
+views:
+  - type: table
+    name: "00 Inbox"
+    filters:
+      and:
+        - file.inFolder("00 Inbox")
+    sort:
+      - property: file.ctime
+        direction: DESC
+    order:
+      - file.name
+      - type
+      - created
+      - formula.dias_abierta
+    summaries:
+      file.name: Filled
+      formula.dias_abierta: Max
+  - type: table
+    name: "90 Agent-Inbox (IA)"
+    filters:
+      and:
+        - file.inFolder("90 Agent-Inbox")
+    sort:
+      - property: status
+        direction: ASC
+      - property: created
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - type
+      - created
+      - formula.dias_abierta
+    summaries:
+      file.name: Filled
+  - type: table
+    name: "Todo pendiente"
+    filters:
+      or:
+        - file.inFolder("00 Inbox")
+        - file.inFolder("90 Agent-Inbox")
+    groupBy:
+      property: file.folder
+      direction: ASC
+    sort:
+      - property: file.ctime
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - created
+      - formula.dias_abierta

@@ -1,0 +1,86 @@
+filters:
+  and:
+    - type == "source"
+    - '!file.inFolder("_system")'
+
+formulas:
+  dias_en_cola: 'if(created, (today() - date(created)).days.round(0), (now() - file.ctime).days.round(0))'
+
+properties:
+  file.name:
+    displayName: Fuente
+  source_type:
+    displayName: Formato
+  status:
+    displayName: Estado
+  author:
+    displayName: Autor
+  rating:
+    displayName: Valoración
+  created:
+    displayName: Capturado
+  formula.dias_en_cola:
+    displayName: Días en cola
+
+views:
+  - type: table
+    name: "Por leer"
+    filters:
+      and:
+        - status == "unread"
+    sort:
+      - property: created
+        direction: DESC
+    order:
+      - file.name
+      - source_type
+      - author
+      - created
+      - formula.dias_en_cola
+    summaries:
+      file.name: Filled
+  - type: table
+    name: "En curso"
+    filters:
+      and:
+        - status == "reading"
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - source_type
+      - author
+      - created
+  - type: table
+    name: "Procesadas"
+    filters:
+      and:
+        - status == "processed"
+    groupBy:
+      property: note.source_type
+      direction: ASC
+    sort:
+      - property: rating
+        direction: DESC
+    order:
+      - file.name
+      - author
+      - rating
+      - created
+    summaries:
+      file.name: Filled
+      rating: Average
+  - type: table
+    name: "Mejor valoradas"
+    filters:
+      and:
+        - rating >= 4
+    sort:
+      - property: rating
+        direction: DESC
+    order:
+      - file.name
+      - source_type
+      - author
+      - rating

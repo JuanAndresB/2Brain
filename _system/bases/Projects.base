@@ -1,0 +1,94 @@
+filters:
+  and:
+    - type == "project"
+    - '!file.inFolder("_system")'
+
+formulas:
+  dias_restantes: 'if(due, (date(due) - today()).days.round(0), "")'
+  alerta_vencimiento: 'if(!due, "Sin fecha", if(status == "done", "Completado", if(date(due) < today(), "Vencido", if((date(due) - today()).days <= 7, "Esta semana", "En plazo"))))'
+
+properties:
+  file.name:
+    displayName: Proyecto
+  status:
+    displayName: Estado
+  area:
+    displayName: Área
+  next_action:
+    displayName: Próximo paso
+  due:
+    displayName: Fecha límite
+  updated:
+    displayName: Actualizado
+  formula.dias_restantes:
+    displayName: Días
+  formula.alerta_vencimiento:
+    displayName: Plazo
+
+views:
+  - type: table
+    name: "Activos"
+    filters:
+      and:
+        - status == "active"
+    sort:
+      - property: due
+        direction: ASC
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - next_action
+      - area
+      - due
+      - formula.alerta_vencimiento
+      - formula.dias_restantes
+    summaries:
+      file.name: Filled
+      next_action: Filled
+  - type: table
+    name: "Sin próximo paso"
+    filters:
+      and:
+        - status == "active"
+        - '!next_action'
+    sort:
+      - property: due
+        direction: ASC
+    order:
+      - file.name
+      - area
+      - due
+      - updated
+  - type: table
+    name: "En espera / Algún día"
+    filters:
+      or:
+        - status == "waiting"
+        - status == "someday"
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - area
+      - next_action
+      - updated
+  - type: table
+    name: "Completados"
+    filters:
+      or:
+        - status == "done"
+        - file.inFolder("60 Archive")
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - area
+      - updated
+    summaries:
+      file.name: Filled

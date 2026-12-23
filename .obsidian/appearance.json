@@ -1,0 +1,12 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Obsidianite",
+  "baseFontSize": 16,
+  "showRibbon": true,
+  "showViewHeader": true,
+  "translucency": false,
+  "accentColor": "#7c6af7",
+  "enabledCssSnippets": [
+    "dashboard"
+  ]
+}

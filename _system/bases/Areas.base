@@ -1,0 +1,50 @@
+filters:
+  and:
+    - type == "area"
+    - '!file.inFolder("_system")'
+
+formulas:
+  dias_sin_revisar: 'if(updated, (today() - date(updated)).days.round(0), (now() - file.mtime).days.round(0))'
+
+properties:
+  file.name:
+    displayName: Área
+  status:
+    displayName: Estado
+  up:
+    displayName: Mapa
+  updated:
+    displayName: Última revisión
+  formula.dias_sin_revisar:
+    displayName: Días sin revisar
+
+views:
+  - type: table
+    name: "Áreas Activas"
+    filters:
+      and:
+        - status == "active"
+    sort:
+      - property: updated
+        direction: ASC
+    order:
+      - file.name
+      - status
+      - updated
+      - formula.dias_sin_revisar
+    summaries:
+      file.name: Filled
+      formula.dias_sin_revisar: Average
+  - type: table
+    name: "Todas las Áreas"
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - up
+      - updated
+      - formula.dias_sin_revisar

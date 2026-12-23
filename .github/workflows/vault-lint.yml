@@ -1,0 +1,17 @@
+name: Vault Lint (Mac + Windows Hygiene)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vault
+        uses: actions/checkout@v4
+
+      - name: Run vault linter
+        run: python3 .scripts/lint_vault.py
