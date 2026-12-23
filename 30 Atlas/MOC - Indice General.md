@@ -23,7 +23,7 @@ tags:
 
 ## Mapas de Conocimiento (MOCs)
 *(Crea un MOC nuevo solo cuando un tema supere 5–6 notas en `30 Atlas/`)*
-- 
+- [[MOC - Desarrollo y Arquitectura]]
 
 ---
 

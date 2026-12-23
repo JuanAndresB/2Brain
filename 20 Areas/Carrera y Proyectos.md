@@ -2,7 +2,7 @@
 type: area
 status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 up:
   - "[[MOC - Indice General]]"
 tags:
@@ -36,8 +36,14 @@ views:
       - due
 ```
 
+## Proyectos y notas clave vinculadas
+- [[Busqueda Empleo]] (activo)
+- [[Ocio Lince]] (en espera)
+- [[Carencias importantes]]
+
 ## Conocimiento y MOCs relacionados
 - [[MOC - Indice General]]
 
 ## Notas de revisión periódica
 - 2026-12-22 - Área inicial creada.
+- 2026-12-23 - Vinculados los proyectos migrados desde `Obsidian Vault V2` ([[Busqueda Empleo]], [[Ocio Lince]]) y [[Carencias importantes]].
