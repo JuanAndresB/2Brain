@@ -1,0 +1,40 @@
+name: Weekly Vault Review Issue
+
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  weekly-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vault
+        uses: actions/checkout@v4
+
+      - name: Generate weekly vault report
+        run: |
+          python3 .scripts/weekly_report.py > "$RUNNER_TEMP/weekly-report.md"
+          echo "WEEK_LABEL=$(date -u +%G-W%V)" >> "$GITHUB_ENV"
+
+      - name: Open weekly review issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const reportPath = `${process.env.RUNNER_TEMP}/weekly-report.md`;
+            const body = fs.readFileSync(reportPath, "utf8");
+            const weekLabel = process.env.WEEK_LABEL;
+            const title = `Revisión Semanal 2Brain — ${weekLabel}`;
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels: ["weekly-review"],
+            });

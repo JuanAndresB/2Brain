@@ -1,18 +1,18 @@
 ---
 type: area
 status: active
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 up:
   - "[[MOC - Indice General]]"
 tags: []
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## Estándar a mantener
 > Qué significa que esta área esté bien atendida de forma continua.
-- 
+- <% tp.file.cursor() %>
 
 ## Proyectos activos de esta área
 ```base
@@ -36,4 +36,4 @@ views:
 - 
 
 ## Notas de revisión periódica
-- {{date}} - Área creada.
+- <% tp.date.now("YYYY-MM-DD") %> - Área creada.

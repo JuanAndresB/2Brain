@@ -2,18 +2,20 @@
 type: source
 status: reading      # unread | reading | processed
 source_type: meeting
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 author: []
+url: ""
 up: []
 tags:
   - meeting
+rating: 
 ---
 
-# {{date}} - {{title}}
+# <% tp.file.title %>
 
 ## Contexto y objetivo
-- **Proyecto / Área:** 
+- **Proyecto / Área:** <% tp.file.cursor() %>
 - **Participantes:** 
 - **Objetivo de la reunión:** 
 

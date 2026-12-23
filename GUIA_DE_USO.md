@@ -2,7 +2,7 @@
 type: doc
 status: evergreen
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - system
   - guide
@@ -92,11 +92,12 @@ Instala la extensión oficial y gratuita **Obsidian Web Clipper** en tu navegado
 
 ### Importación en 1 clic (recomendado)
 1. Abre los ajustes de **Obsidian Web Clipper** → sección **Templates**.
-2. Haz clic en **Import** (o arrastra el archivo) y selecciona `_system/web-clipper-template.json` de este vault.
-3. Listo: la plantilla **`2Brain - Fuente (Artículo)`** queda lista para recortar artículos directamente en `40 Sources/` compatibles con `Sources.base`:
-   - **Note name:** `{{title|safe_name}}` (compatible con Windows)
-   - **Note location:** `40 Sources`
-   - **Properties:** `type: source`, `status: unread`, `source_type: article`, `created: {{date}}`, `author`, `url`, `tags: clippings`.
+2. Haz clic en **Import** (o arrastra los archivos) y selecciona el pack en `_system/web-clipper/` (o el archivo individual `_system/web-clipper-template.json`):
+   - **Artículo** → `40 Sources/` (`source_type: article`, `status: unread`)
+   - **YouTube** → `40 Sources/` (`source_type: video`, `status: unread`)
+   - **Paper** → `40 Sources/` (`source_type: paper`, `status: unread`)
+   - **Inbox rápido** → `00 Inbox/` (`type: inbox`, `status: pending`)
+3. Todas usan `{{title|safe_name}}` (compatible con Windows) y frontmatter listo para `Sources.base` e `Inbox.base`.
 
 ---
 
@@ -128,7 +129,7 @@ Este vault ya incluye **6 plugins comunitarios preinstalados y configurados de f
 5. **Sincronizar antes de cerrar equipo:** `Cmd/Ctrl + P` → `Obsidian Git: Commit-and-sync`.
 
 ### Core Templates vs. Templater (regla simple)
-Todas las plantillas de `_system/templates/` usan sintaxis nativa de **Core Templates** (`{{date}}`, `{{title}}`) para máxima sencillez y cero mantenimiento. Usa **Core Templates** por defecto y recurre a **Templater** solo cuando necesites lógica dinámica o scripts JS.
+Todas las plantillas de `_system/templates/` usan sintaxis de **Templater** (`<% tp.date.now("YYYY-MM-DD") %>`, `<% tp.file.title %>`, `<% tp.file.cursor() %>`) para funcionar de forma unificada tanto desde **QuickAdd** (`Mod+Shift+N`, `Mod+Shift+L`) como al crear notas directamente en `10 Projects/`, `30 Atlas/`, `40 Sources/` o `50 Daily/` con *Folder Templates* de Templater. Para que *Folder Templates* se dispare también al crear archivos desde el explorador de Obsidian, asegúrate de activar el interruptor por equipo **Trigger Templater on new file creation** en `Ajustes → Templater` (ver Sección 8).
 
 ### Nota sobre móvil (iOS / Android)
 La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en escritorio (**macOS + Windows**, ver también [[README]]). En **iOS/Android**, Git requiere apps puente externas (como *Working Copy* en iOS o *Termux* en Android); si en el futuro necesitas captura móvil diaria sin fricción, la alternativa oficial más cómoda es *Obsidian Sync*.
@@ -139,7 +140,7 @@ La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en e
 
 ### Qué ya funciona en automático (cero esfuerzo)
 - **Al guardar cada nota (`Obsidian Linter`):** actualiza `updated: YYYY-MM-DD`, limpia espacios finales y mantiene el salto de línea final (ignorando `40 Sources/` y `_system/`).
-- **Al abrir Obsidian y cada 10 min (`Obsidian Git`):** hace *pull* automático al arrancar y *commit + push* periódico a tu repo privado.
+- **Al abrir Obsidian y cada 15 min (`Obsidian Git`):** hace *pull* automático al arrancar y *commit + push* periódico a tu repo privado.
 - **En cada `push` a GitHub (`.github/workflows/vault-lint.yml`):** valida nombres compatibles con Windows, JSON, vistas `.base`, frontmatter, enlaces rotos y saltos de línea `LF`.
 - **En tiempo real (`_system/bases/*.base`):** tus tableros de [[Home]] se recalculan solos sin queries ni mantenimiento manual.
 
@@ -153,3 +154,107 @@ La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en e
 
 ### Playbooks de IA bajo demanda
 Cuando quieras acelerar el mantenimiento o procesar fuentes, tienes **5 playbooks listos en [[AGENTS]]** (procesar `40 Sources/` o `00 Inbox/`, briefing de proyecto/reunión, revisión semanal asistida, linting/jardinería y destilar TIL/ADR). Si más adelante te apetece, cualquiera de estas rutinas también se puede programar de forma recurrente con tu agente de IA.
+
+---
+
+## 7. Captura Ultrarrápida, Flujos Avanzados y Automatización
+
+### Atajos de teclado preconfigurados (`Mod` = `Cmd` en Mac / `Ctrl` en Windows)
+| Atajo | Acción |
+| :--- | :--- |
+| `Mod+Shift+I` | Captura rápida directa a `00 Inbox/` (**QuickAdd**) |
+| `Mod+Shift+L` | Añadir entrada con hora al *Log rápido* de hoy en `50 Daily/` (**QuickAdd**) |
+| `Mod+Shift+N` | Menú de creación **QuickAdd + Templater** (Reunión, TIL, Proyecto, ADR, etc.) |
+| `Mod+Shift+O` | Búsqueda profunda instantánea con **Omnisearch** |
+| `Mod+Shift+D` | Abrir o crear la **Daily Note** de hoy (`50 Daily/YYYY-MM-DD.md`) |
+
+**Promoción desde `90 Agent-Inbox/`:** cuando revises un borrador generado por un agente (`type: agent-draft`), usa el flujo de **QuickAdd + Templater** para actualizar su `type`/`status` y promoverlo limpio a `30 Atlas/` o `10 Projects/` sin editar el frontmatter a mano.
+
+### Captura desde fuera de Obsidian (macOS + Windows)
+- **Script CLI portable (`.scripts/capture.py`, Python 3 stdlib):**
+  ```bash
+  # Crear nota en 00 Inbox/ con nombre seguro para Windows y YAML válido
+  python3 .scripts/capture.py inbox "Idea: revisar arquitectura" --body "Contexto..." --url "https://ejemplo.com" --tags arquitectura,ia
+
+  # Añadir entrada con hora al Log rápido de 50 Daily/YYYY-MM-DD.md
+  python3 .scripts/capture.py daily "Llamada con equipo cerrada"
+
+  # Previsualizar ruta y contenido sin escribir archivos
+  python3 .scripts/capture.py inbox "Prueba" --dry-run
+  ```
+- **Obsidian CLI (v1.12+):** si tienes Obsidian v1.12+ abierto con la CLI habilitada, puedes crear o abrir notas directamente desde terminal sin salir del flujo de trabajo.
+- **Raycast (macOS y Windows):** crea dos *Script Commands* en Raycast que invoquen `python3 "/ruta/a/2Brain/.scripts/capture.py" inbox "$1"` y `daily "$1"` (en Windows funciona igual con Raycast, PowerToys Run o Flow Launcher) para capturar desde cualquier app en 2 segundos.
+- **Receta opcional para móvil sin conflictos Git:** en lugar de clonar el repo en el teléfono, usa un **Atajo de iOS** o un **Bot de Telegram** que haga `PUT` a la **GitHub Contents API** (`https://api.github.com/repos/<USUARIO>/<REPO>/contents/00%20Inbox/<YYYY-MM-DD>%20-%20<titulo>.md`) con un *Fine-grained PAT* limitado solo a `Contents: Read and write` sobre `2Brain`. Cada captura crea un archivo único nuevo en `00 Inbox/`, así tu Mac y tu Windows la reciben al hacer *pull* con **cero riesgo de conflictos de merge**.
+
+### Automatización semanal sin conflictos Git
+- **Reporte local (`.scripts/weekly_report.py`):**
+  - Modo solo lectura (imprime Markdown en pantalla): `python3 .scripts/weekly_report.py`
+  - Guardar borrador en `90 Agent-Inbox/YYYY-Www - Reporte Semanal.md`: `python3 .scripts/weekly_report.py --write-agent-inbox`
+  - Resume pendientes en `00 Inbox/` y `90 Agent-Inbox/`, fuentes `unread`/`reading` en `40 Sources/`, proyectos activos sin `next_action` o sin tocar > 14 días, actividad reciente en `50 Daily/` y la salida de `lint_vault.py --orphans`.
+- **GitHub Actions (`.github/workflows/weekly-review.yml`):** se ejecuta automáticamente cada **domingo a las 18:00 UTC** (y bajo demanda con *Run workflow*). Ejecuta `weekly_report.py` y abre un **GitHub Issue** etiquetado `weekly-review` (`Revisión Semanal 2Brain — YYYY-Www`) **sin hacer nunca commit ni push a `main`**, eliminando cualquier riesgo de conflictos de sincronización.
+
+---
+
+## 8. Checklist para Configurar Otros Ordenadores (Windows y macOS)
+
+Cuando añadas otro ordenador (por ejemplo, tu PC con **Windows** o un segundo **Mac**), casi todo llega ya configurado en el repositorio. Aquí tienes exactamente qué llega gratis con `git clone` y los únicos pasos locales que debes hacer **una sola vez por equipo**.
+
+### Lo que YA viene sincronizado automáticamente (NO lo toques)
+- Todos tus archivos Markdown, plantillas (`_system/templates/`), vistas Bases (`_system/bases/`) y scripts (`_system/scripts/`, `.scripts/`).
+- Los **6 plugins comunitarios** y sus configuraciones en `.obsidian/plugins/` (`Obsidian Git`, `QuickAdd`, `Templater`, `Omnisearch`, `Linter`, `Excalidraw`).
+- Los **atajos de teclado** portables (`.obsidian/hotkeys.json` usa `Mod`, así que `Cmd` en Mac y `Ctrl` en Windows funcionan igual).
+- Las reglas de **Linter**, los **Folder Templates** de Templater, los **9 flujos de QuickAdd** y los **workflows de GitHub Actions**.
+
+### Paso 1 — Preparar Git y clonar el vault (1 vez por ordenador)
+
+**En Windows (PowerShell):**
+```powershell
+# 1. Instalar Git (https://git-scm.com) y Python 3 (opcional, para .scripts/)
+# 2. Ajustes obligatorios para compatibilidad con macOS y rutas largas
+git config --global core.longpaths true
+git config --global core.autocrlf false
+
+# 3. Autenticarte en GitHub (elige UNA opción: GitHub CLI o SSH)
+gh auth login
+# (O configura tu clave SSH y activa el servicio "OpenSSH Authentication Agent")
+
+# 4. Clonar tu vault privado
+git clone git@github.com:JuanAndresB/2Brain.git "$HOME\Documents\2Brain"
+```
+
+**En macOS (Terminal):**
+```bash
+# 1. Asegurar Git y autenticación SSH/GitHub CLI
+xcode-select --install  # solo si no tienes Git
+gh auth login           # o usa tu clave SSH en ~/.ssh/config con UseKeychain yes
+
+# 2. Clonar tu vault privado
+git clone git@github.com:JuanAndresB/2Brain.git "$HOME/Documents/2Brain"
+```
+
+### Paso 2 — Configuración en Obsidian (4 clics, 1 vez por ordenador)
+1. Abre **Obsidian** → **Open folder as vault** → selecciona la carpeta `2Brain` recién clonada.
+2. Ve a **Settings → Community plugins** → pulsa **Turn on community plugins** *(los 6 plugins ya vienen instalados y activados en el repo)*.
+3. **Paso obligatorio por equipo (Templater v2.27+):** ve a **Settings → Templater** y activa el interruptor **Trigger Templater on new file creation**.
+   - *¿Por qué hay que hacerlo en cada ordenador?* Templater guarda ese interruptor en el `localStorage` local de cada máquina (no en `data.json`), así que Git no puede sincronizarlo. *(Nota: los flujos de QuickAdd funcionan incluso antes de activarlo, pero este interruptor hace que crear notas directamente en `10 Projects/`, `30 Atlas/`, `40 Sources/` o `50 Daily/` dispare las plantillas automáticamente).*
+4. **Verificación rápida de Obsidian Git:** entra en **Settings → Obsidian Git** y confirma que **Custom Git binary path** está **vacío** (para que use el `git` del sistema en cada SO). Haz una prueba con `Cmd/Ctrl + P` → `Obsidian Git: Pull`.
+
+### Paso 3 — Navegador: Obsidian Web Clipper (1 vez por navegador)
+La configuración de extensiones del navegador no viaja en Git, así que en cada ordenador/navegador:
+1. Instala la extensión oficial **Obsidian Web Clipper** (Chrome, Edge, Brave, Arc, Safari o Firefox).
+2. Abre sus ajustes → **Templates** → **Import** e importa los **4 archivos JSON** de la carpeta `_system/web-clipper/`:
+   - `2Brain - Fuente Articulo.json` *(artículos web → `40 Sources/`)*
+   - `2Brain - Fuente YouTube.json` *(vídeos de YouTube → `40 Sources/`, auto-activado por URL)*
+   - `2Brain - Fuente Paper.json` *(papers de arXiv/Scholar → `40 Sources/`, auto-activado por URL)*
+   - `2Brain - Captura Rapida Inbox.json` *(enlaces rápidos → `00 Inbox/`)*
+3. En **General → Vaults**, añade el nombre exacto de tu vault (`2Brain`).
+
+### Paso 4 — Extras opcionales por ordenador (para captura en <5 s fuera de Obsidian)
+- **Obsidian CLI (v1.12+):** en **Settings → General → Command line interface**, actívalo si quieres lanzar comandos `obsidian create` / `obsidian daily:append` desde terminal.
+- **Raycast (macOS y Windows):** instala Raycast + la extensión oficial de **Obsidian** (o crea *Script Commands* apuntando a `python3 "<ruta>/2Brain/.scripts/capture.py" inbox "$1"` y `daily "$1"`).
+- **Verificación de salud del equipo nuevo:** abre una terminal dentro de `2Brain` y ejecuta:
+  ```bash
+  python3 .scripts/lint_vault.py --orphans
+  python3 .scripts/capture.py inbox "Prueba de instalacion" --dry-run
+  ```
+  Si ambos devuelven `OK` / salida limpia, ese ordenador está 100% listo para trabajar sincronizado con el resto.

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "2Brain - Captura Rápida (Inbox)",
+  "behavior": "create",
+  "noteContentFormat": "# {{title}}\n\n- **URL:** {{url}}\n- **Sitio:** {{site}} ({{domain}})\n\n## Selección / Extracto\n{{selection|blockquote}}\n\n## Nota rápida\n- ",
+  "properties": [
+    {
+      "name": "type",
+      "value": "inbox",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "pending",
+      "type": "text"
+    },
+    {
+      "name": "created",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "updated",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "up",
+      "value": "",
+      "type": "multitext"
+    },
+    {
+      "name": "tags",
+      "value": "inbox, clippings",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [],
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "00 Inbox"
+}

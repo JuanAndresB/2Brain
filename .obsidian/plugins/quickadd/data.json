@@ -76,12 +76,12 @@
         "format": "- {{DATE:HH:mm}} {{VALUE:Apunte}}"
       },
       "insertAfter": {
-        "enabled": false,
-        "after": "",
+        "enabled": true,
+        "after": "## Log rápido (Interstitial Journaling)",
         "insertAtEnd": true,
         "considerSubsections": false,
         "createIfNotFound": true,
-        "createIfNotFoundLocation": "top",
+        "createIfNotFoundLocation": "bottom",
         "inline": false,
         "replaceExisting": false,
         "blankLineAfterMatchMode": "auto",
@@ -118,7 +118,7 @@
       "templatePath": "_system/templates/Meeting.md",
       "fileNameFormat": {
         "enabled": true,
-        "format": "{{DATE:YYYY-MM-DD}} - {{VALUE:Tema de la reunion}}"
+        "format": "{{DATE:YYYY-MM-DD}} - Reunion - {{VALUE:Tema de la reunion}}"
       },
       "discoverExistingNotesBeforeCreate": false,
       "folder": {
@@ -142,9 +142,194 @@
       "fileExistsBehavior": {
         "kind": "prompt"
       }
+    },
+    {
+      "id": "2brain-template-project",
+      "name": "Nuevo Proyecto",
+      "type": "Template",
+      "command": true,
+      "templatePath": "_system/templates/Project.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:Nombre del proyecto}}"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "10 Projects"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "2brain-template-concept",
+      "name": "Nuevo Concepto o TIL",
+      "type": "Template",
+      "command": true,
+      "templatePath": "_system/templates/Concept.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:Titulo del concepto}}"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "30 Atlas"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "2brain-template-adr",
+      "name": "Nuevo ADR",
+      "type": "Template",
+      "command": true,
+      "templatePath": "_system/templates/ADR.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "ADR - {{VALUE:Titulo de la decision}}"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "30 Atlas"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "2brain-template-source",
+      "name": "Nueva Fuente",
+      "type": "Template",
+      "command": true,
+      "templatePath": "_system/templates/Source.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{DATE:YYYY-MM-DD}} - {{VALUE:Titulo de la fuente}}"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "40 Sources"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "2brain-template-weekly",
+      "name": "Revision Semanal",
+      "type": "Template",
+      "command": true,
+      "templatePath": "_system/templates/Weekly.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{DATE:gggg-[W]WW}} - Revision Semanal"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "50 Daily"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "2brain-promote-note",
+      "name": "Promover nota (Inbox o Agent-Inbox)",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "2brain-macro-promote-note",
+        "name": "Promover nota (Inbox o Agent-Inbox)",
+        "commands": [
+          {
+            "id": "2brain-cmd-promote-note",
+            "name": "promote_note",
+            "type": "UserScript",
+            "path": "_system/scripts/promote_note.js",
+            "settings": {}
+          }
+        ]
+      }
     }
   ],
-  "inputPrompt": "single-line",
+  "inputPrompt": "multi-line",
   "persistInputPromptDrafts": true,
   "useSelectionAsCaptureValue": true,
   "namePastedImagesAfterNoteTitle": false,
@@ -157,10 +342,10 @@
   "announceUpdates": "major",
   "version": "2.36.0",
   "globalVariables": {},
-  "onePageInputEnabled": false,
+  "onePageInputEnabled": true,
   "disableOnlineFeatures": true,
-  "enableUriCallbacks": false,
-  "enableRibbonIcon": false,
+  "enableUriCallbacks": true,
+  "enableRibbonIcon": true,
   "showCaptureNotification": true,
   "showInputCancellationNotification": false,
   "enableTemplatePropertyTypes": false,

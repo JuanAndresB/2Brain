@@ -1,21 +1,22 @@
 ---
 type: daily
 status: pending
-created: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 up: []
 tags:
   - daily
 ---
 
-# {{date}}
+# <% tp.date.now("YYYY-MM-DD") %>
 
 ## Foco del día (máx. 3)
-- [ ] 
+- [ ] <% tp.file.cursor() %>
 - [ ] 
 - [ ] 
 
 ## Log rápido (Interstitial Journaling)
-- {{time}} - 
+- <% tp.date.now("HH:mm") %> - 
 
 ## Aprendizajes / TIL / Decisiones
 - 

@@ -1,22 +1,22 @@
 ---
 type: moc
 status: growing
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 up:
   - "[[MOC - Indice General]]"
 tags:
   - moc
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 > **Propósito de este mapa:** punto de entrada para navegar ideas, recursos y proyectos sobre este tema.
 
 ## Estructura curada
 
 ### Fundamentos
-- 
+- <% tp.file.cursor() %>
 
 ### Aplicaciones / Patrones
 - 

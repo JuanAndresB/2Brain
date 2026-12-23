@@ -1,15 +1,15 @@
 ---
 type: daily
 status: pending # pending | reviewed
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 up:
   - "[[Home]]"
 tags:
   - weekly-review
 ---
 
-# Revisión Semanal - {{date}}
+# Revisión Semanal - <% tp.date.now("YYYY-MM-DD") %>
 
 > Ritual de **15 minutos** para mantener `2Brain` ligero, accionable y sin ruido.
 
@@ -29,7 +29,7 @@ tags:
 
 ## 4. Balance y foco de la próxima semana (3 min)
 - **Logros clave de esta semana:**
-  - 
+  - <% tp.file.cursor() %>
 - **Fricción o bloqueos detectados:**
   - 
 - **Top 3 prioridades para la próxima semana:**

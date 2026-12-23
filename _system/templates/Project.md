@@ -1,8 +1,8 @@
 ---
 type: project
 status: active
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 area: ""
 due: 
 next_action: ""
@@ -11,10 +11,10 @@ up:
 tags: []
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## Objetivo y definición de "hecho"
-- **Qué quiero lograr:** 
+- **Qué quiero lograr:** <% tp.file.cursor() %>
 - **Criterio de éxito:** 
 
 ## Próximos pasos clave
@@ -29,4 +29,4 @@ tags: []
 - 
 
 ## Log de progreso
-- {{date}} - Inicio del proyecto.
+- <% tp.date.now("YYYY-MM-DD") %> - Inicio del proyecto.

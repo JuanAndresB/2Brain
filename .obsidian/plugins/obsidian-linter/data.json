@@ -65,9 +65,9 @@
     },
     "yaml-timestamp": {
       "enabled": true,
-      "date-created": false,
+      "date-created": true,
       "date-created-key": "created",
-      "date-created-source-of-truth": "file system",
+      "date-created-source-of-truth": "frontmatter",
       "date-modified": true,
       "date-modified-key": "updated",
       "date-modified-source-of-truth": "file system",

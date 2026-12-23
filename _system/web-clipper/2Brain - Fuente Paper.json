@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "2Brain - Fuente (Paper)",
+  "behavior": "create",
+  "noteContentFormat": "# {{title}}\n\n> [!NOTE]\n> Archivo en `40 Sources/` (fuente inmutable). Destila tus propias conclusiones en `30 Atlas/` y enlázalas abajo.\n>\n> - **Autores (metadata):** {{meta:name:citation_author}}\n> - **Fecha de publicación:** {{meta:name:citation_publication_date}}\n> - **PDF:** {{meta:name:citation_pdf_url}}\n> - **Enlace:** {{url}}\n\n## Problema y contribución principal\n- \n\n## Metodología y resultados clave\n- \n\n## Limitaciones y conexiones con `30 Atlas/`\n- \n\n---\n\n## Abstract / Contenido original\n{{description}}\n\n{{content}}",
+  "properties": [
+    {
+      "name": "type",
+      "value": "source",
+      "type": "text"
+    },
+    {
+      "name": "status",
+      "value": "unread",
+      "type": "text"
+    },
+    {
+      "name": "source_type",
+      "value": "paper",
+      "type": "text"
+    },
+    {
+      "name": "created",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "updated",
+      "value": "{{date|date:\"YYYY-MM-DD\"}}",
+      "type": "date"
+    },
+    {
+      "name": "author",
+      "value": "{{author}}",
+      "type": "multitext"
+    },
+    {
+      "name": "url",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "up",
+      "value": "",
+      "type": "multitext"
+    },
+    {
+      "name": "tags",
+      "value": "clippings, paper",
+      "type": "multitext"
+    },
+    {
+      "name": "rating",
+      "value": "",
+      "type": "number"
+    }
+  ],
+  "triggers": [
+    "https://arxiv.org/",
+    "https://scholar.google.com/"
+  ],
+  "noteNameFormat": "{{title|safe_name}}",
+  "path": "40 Sources"
+}

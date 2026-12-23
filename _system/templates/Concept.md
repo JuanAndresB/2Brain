@@ -1,16 +1,16 @@
 ---
 type: concept # concept | til
 status: seed  # seed | growing | evergreen
-created: {{date}}
-updated: {{date}}
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 up: []
 tags: []
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 > **Idea central (1–2 líneas en tus propias palabras):**
-> 
+> <% tp.file.cursor() %>
 
 ## Desarrollo / Detalles / Código
 
