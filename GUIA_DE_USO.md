@@ -132,3 +132,24 @@ Todas las plantillas de `_system/templates/` usan sintaxis nativa de **Core Temp
 
 ### Nota sobre móvil (iOS / Android)
 La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en escritorio (**macOS + Windows**, ver también [[README]]). En **iOS/Android**, Git requiere apps puente externas (como *Working Copy* en iOS o *Termux* en Android); si en el futuro necesitas captura móvil diaria sin fricción, la alternativa oficial más cómoda es *Obsidian Sync*.
+
+---
+
+## 6. Cadencia de Mantenimiento, Automatizaciones y Actualizaciones
+
+### Qué ya funciona en automático (cero esfuerzo)
+- **Al guardar cada nota (`Obsidian Linter`):** actualiza `updated: YYYY-MM-DD`, limpia espacios finales y mantiene el salto de línea final (ignorando `40 Sources/` y `_system/`).
+- **Al abrir Obsidian y cada 10 min (`Obsidian Git`):** hace *pull* automático al arrancar y *commit + push* periódico a tu repo privado.
+- **En cada `push` a GitHub (`.github/workflows/vault-lint.yml`):** valida nombres compatibles con Windows, JSON, vistas `.base`, frontmatter, enlaces rotos y saltos de línea `LF`.
+- **En tiempo real (`_system/bases/*.base`):** tus tableros de [[Home]] se recalculan solos sin queries ni mantenimiento manual.
+
+### Cadencia recomendada de mantenimiento
+| Frecuencia | Tiempo | Qué hacer |
+| :--- | :--- | :--- |
+| **Diario** | 30 s | Capturar ideas en `00 Inbox/` o `50 Daily/` (atajo de *QuickAdd* o *Daily Note*). No organizar al capturar. |
+| **Semanal** | 15 min | Abrir [[Home]] (y `_system/templates/Weekly.md`): vaciar `00 Inbox/` y `90 Agent-Inbox/`, revisar `next_action` de proyectos activos y archivar lo terminado en `60 Archive/`. |
+| **Mensual** | 10 min | Ejecutar `python3 .scripts/lint_vault.py --orphans`, enlazar o archivar notas huérfanas y crear un nuevo MOC solo si algún tema en `30 Atlas/` supera las 6 notas. |
+| **Trimestral** | 5 min | Actualizar los 6 plugins comunitarios y el tema *Obsidianite* **desde un solo equipo** (Mac o Windows) y lanzar `Obsidian Git: Commit-and-sync` para que el otro equipo reciba las mismas versiones exactas sin conflictos. |
+
+### Playbooks de IA bajo demanda
+Cuando quieras acelerar el mantenimiento o procesar fuentes, tienes **5 playbooks listos en [[AGENTS]]** (procesar `40 Sources/` o `00 Inbox/`, briefing de proyecto/reunión, revisión semanal asistida, linting/jardinería y destilar TIL/ADR). Si más adelante te apetece, cualquiera de estas rutinas también se puede programar de forma recurrente con tu agente de IA.
