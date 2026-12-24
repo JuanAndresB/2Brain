@@ -44,7 +44,7 @@ tags:
 - [[Veeva - Data Engineer]]
 - [[Veeva - Python Engineer]]
 - [[Veeva - Senior Data Analyst]]
-- [[Vevaa - Data Analyst]]
+- [[Veeva - Data Analyst]]
 
 ## Log de progreso
 - 2026-12-23 - Migrado desde `Obsidian Vault V2` (`01 Projects/Project J` + notas sueltas de Veeva y Constructor) con nombres compatibles con Windows y esquema `2Brain`.

@@ -21,7 +21,7 @@ jobs:
           python3 .scripts/weekly_report.py > "$RUNNER_TEMP/weekly-report.md"
           echo "WEEK_LABEL=$(date -u +%G-W%V)" >> "$GITHUB_ENV"
 
-      - name: Open weekly review issue
+      - name: Open or update weekly review issue
         uses: actions/github-script@v7
         with:
           script: |
@@ -31,10 +31,28 @@ jobs:
             const weekLabel = process.env.WEEK_LABEL;
             const title = `Revisión Semanal 2Brain — ${weekLabel}`;
 
-            await github.rest.issues.create({
+            const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title,
-              body,
-              labels: ["weekly-review"],
+              labels: "weekly-review",
+              state: "all",
+              per_page: 20,
             });
+            const match = existing.data.find((issue) => issue.title === title);
+
+            if (match) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: match.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["weekly-review"],
+              });
+            }
