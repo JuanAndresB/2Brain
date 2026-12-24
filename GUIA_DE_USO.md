@@ -139,7 +139,7 @@ La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en e
 ## 6. Cadencia de Mantenimiento, Automatizaciones y Actualizaciones
 
 ### Qué ya funciona en automático (cero esfuerzo)
-- **Al guardar cada nota (`Obsidian Linter`):** actualiza `updated: YYYY-MM-DD`, limpia espacios finales y mantiene el salto de línea final (ignorando `40 Sources/` y `_system/`).
+- **Al guardar o pegar en cada nota (`Obsidian Linter`):** aplica **14 reglas seguras** (ordena y deduplica YAML, actualiza `updated`, limpia espacios/líneas vacías y limpia texto al pegar, ignorando `40 Sources/`, `60 Archive/` y `_system/`). Ver ejemplos visuales *Antes / Después* de cada regla en [[_system/Reglas de Formato (Linter)|Reglas de Formato (Linter)]].
 - **Al abrir Obsidian y cada 15 min (`Obsidian Git`):** hace *pull* automático al arrancar y *commit + push* periódico a tu repo privado.
 - **En cada `push` a GitHub (`.github/workflows/vault-lint.yml`):** valida nombres compatibles con Windows, JSON, vistas `.base`, frontmatter, enlaces rotos y saltos de línea `LF`.
 - **En tiempo real (`_system/bases/*.base`):** tus tableros de [[Home]] se recalculan solos sin queries ni mantenimiento manual.
