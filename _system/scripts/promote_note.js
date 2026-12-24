@@ -152,6 +152,7 @@ module.exports = async function promoteNote(params) {
 
   let selectedMoc = DEFAULT_MOC;
   let selectedArea = "";
+  let nextAction = "";
 
   if (destination === "atlas") {
     const mocs = listCandidateNotes(
@@ -182,6 +183,14 @@ module.exports = async function promoteNote(params) {
       }
       selectedArea = picked;
     }
+    const promptedAction = await inputPrompt(
+      "Próximo paso concreto (next_action, opcional)",
+      "Ej. Definir alcance y primera tarea",
+      ""
+    );
+    if (typeof promptedAction === "string") {
+      nextAction = promptedAction.trim();
+    }
   }
 
   const today = getTodayIso();
@@ -206,7 +215,9 @@ module.exports = async function promoteNote(params) {
       } else {
         fm.up = appendUniqueLink(fm.up, DEFAULT_MOC);
       }
-      if (typeof fm.next_action !== "string") {
+      if (nextAction) {
+        fm.next_action = nextAction;
+      } else if (typeof fm.next_action !== "string") {
         fm.next_action = "";
       }
     }

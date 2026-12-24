@@ -36,6 +36,8 @@ jobs:
               repo: context.repo.repo,
               labels: "weekly-review",
               state: "all",
+              sort: "created",
+              direction: "desc",
               per_page: 20,
             });
             const match = existing.data.find((issue) => issue.title === title);

@@ -129,7 +129,7 @@ Este vault ya incluye **6 plugins comunitarios preinstalados y configurados de f
 5. **Sincronizar antes de cerrar equipo:** `Cmd/Ctrl + P` → `Obsidian Git: Commit-and-sync`.
 
 ### Core Templates vs. Templater (regla simple)
-Todas las plantillas de `_system/templates/` usan sintaxis de **Templater** (`<% tp.date.now("YYYY-MM-DD") %>`, `<% tp.file.title %>`, `<% tp.file.cursor() %>`) para funcionar de forma unificada tanto desde **QuickAdd** (`Mod+Shift+N`, `Mod+Shift+L`) como al crear notas directamente en `10 Projects/`, `30 Atlas/`, `40 Sources/` o `50 Daily/` con *Folder Templates* de Templater. Para que *Folder Templates* se dispare también al crear archivos desde el explorador de Obsidian, asegúrate de activar el interruptor por equipo **Trigger Templater on new file creation** en `Ajustes → Templater` (ver Sección 8).
+Todas las plantillas de `_system/templates/` usan sintaxis de **Templater** (`<% tp.date.now("YYYY-MM-DD") %>`, `<% tp.file.title %>`, `<% tp.file.cursor() %>`) y se ejecutan con **QuickAdd como único controlador maestro** (`Mod+Shift+N`, `Mod+Shift+L`, `Mod+Shift+D`). Por diseño, *Core Templates* está desactivado y *Templater → Trigger on new file creation* se mantiene **OFF** para evitar ejecuciones dobles, frontmatter duplicado o interferencias con Web Clipper en `40 Sources/`.
 
 ### Nota sobre móvil (iOS / Android)
 La sincronización gratuita vía GitHub con **Obsidian Git** es muy sólida en escritorio (**macOS + Windows**, ver también [[README]]). En **iOS/Android**, Git requiere apps puente externas (como *Working Copy* en iOS o *Termux* en Android); si en el futuro necesitas captura móvil diaria sin fricción, la alternativa oficial más cómoda es *Obsidian Sync*.
@@ -203,7 +203,7 @@ Cuando añadas otro ordenador (por ejemplo, tu PC con **Windows** o un segundo *
 - Todos tus archivos Markdown, plantillas (`_system/templates/`), vistas Bases (`_system/bases/`) y scripts (`_system/scripts/`, `.scripts/`).
 - Los **6 plugins comunitarios** y sus configuraciones en `.obsidian/plugins/` (`Obsidian Git`, `QuickAdd`, `Templater`, `Omnisearch`, `Linter`, `Excalidraw`).
 - Los **atajos de teclado** portables (`.obsidian/hotkeys.json` usa `Mod`, así que `Cmd` en Mac y `Ctrl` en Windows funcionan igual).
-- Las reglas de **Linter**, los **Folder Templates** de Templater, los **9 flujos de QuickAdd** y los **workflows de GitHub Actions**.
+- Las reglas de **Linter**, los **10 flujos de QuickAdd** (controlador maestro de creación con Templater) y los **workflows de GitHub Actions**.
 
 ### Paso 1 — Preparar Git y clonar el vault (1 vez por ordenador)
 
@@ -232,12 +232,10 @@ gh auth login           # o usa tu clave SSH en ~/.ssh/config con UseKeychain ye
 git clone git@github.com:JuanAndresB/2Brain.git "$HOME/Documents/2Brain"
 ```
 
-### Paso 2 — Configuración en Obsidian (4 clics, 1 vez por ordenador)
+### Paso 2 — Configuración en Obsidian (3 clics, 1 vez por ordenador)
 1. Abre **Obsidian** → **Open folder as vault** → selecciona la carpeta `2Brain` recién clonada.
-2. Ve a **Settings → Community plugins** → pulsa **Turn on community plugins** *(los 6 plugins ya vienen instalados y activados en el repo)*.
-3. **Paso obligatorio por equipo (Templater v2.27+):** ve a **Settings → Templater** y activa el interruptor **Trigger Templater on new file creation**.
-   - *¿Por qué hay que hacerlo en cada ordenador?* Templater guarda ese interruptor en el `localStorage` local de cada máquina (no en `data.json`), así que Git no puede sincronizarlo. *(Nota: los flujos de QuickAdd funcionan incluso antes de activarlo, pero este interruptor hace que crear notas directamente en `10 Projects/`, `30 Atlas/`, `40 Sources/` o `50 Daily/` dispare las plantillas automáticamente).*
-4. **Verificación rápida de Obsidian Git:** entra en **Settings → Obsidian Git** y confirma que **Custom Git binary path** está **vacío** (para que use el `git` del sistema en cada SO). Haz una prueba con `Cmd/Ctrl + P` → `Obsidian Git: Pull`.
+2. Ve a **Settings → Community plugins** → pulsa **Turn on community plugins** *(los 6 plugins ya vienen instalados y activados en el repo; no necesitas tocar nada en Templater ni en QuickAdd porque QuickAdd actúa como único controlador maestro)*.
+3. **Verificación rápida de Obsidian Git:** entra en **Settings → Obsidian Git** y confirma que **Custom Git binary path** está **vacío** (para que use el `git` del sistema en cada SO). Haz una prueba con `Cmd/Ctrl + P` → `Obsidian Git: Pull`.
 
 ### Paso 3 — Navegador: Obsidian Web Clipper (1 vez por navegador)
 La configuración de extensiones del navegador no viaja en Git, así que en cada ordenador/navegador:

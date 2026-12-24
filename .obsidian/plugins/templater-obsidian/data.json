@@ -3,30 +3,13 @@
   "command_timeout": 5,
   "templates_folder": "_system/templates",
   "templates_pairs": [],
-  "trigger_on_file_creation_mode": "folder",
+  "trigger_on_file_creation_mode": "none",
   "only_trigger_for_matching_files": false,
   "auto_jump_to_cursor": false,
   "jump_to_cursor_after_file_name": false,
   "shell_path": "",
   "user_scripts_folder": "_system/scripts",
-  "folder_templates": [
-    {
-      "folder": "50 Daily",
-      "template": "_system/templates/Daily.md"
-    },
-    {
-      "folder": "10 Projects",
-      "template": "_system/templates/Project.md"
-    },
-    {
-      "folder": "30 Atlas",
-      "template": "_system/templates/Concept.md"
-    },
-    {
-      "folder": "40 Sources",
-      "template": "_system/templates/Source.md"
-    }
-  ],
+  "folder_templates": [],
   "file_templates": [],
   "syntax_highlighting": true,
   "syntax_highlighting_mobile": false,

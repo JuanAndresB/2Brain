@@ -47,7 +47,8 @@ Este repositorio es un **Segundo Cerebro personal en Obsidian** sincronizado ví
    - Toda nota Markdown nueva debe incluir frontmatter YAML válido según `_system/templates/` (`type`, `status`, `created` en `YYYY-MM-DD`, `up` como lista de wikilinks, `tags` como lista).
 5. **Seguridad con Git:**
    - Si el usuario pide una refactorización masiva (más de ~10 notas en `30 Atlas/` o `10 Projects/`), propón trabajar en una rama `ai/<tarea>` o pide confirmación antes de modificar archivos en lote.
-   - Nunca guardes secretos, contraseñas ni tokens en el vault.
+   - Nunca guardes secretos, contraseñas ni tokens en el vault (incluyendo `.obsidian/plugins/*/data.json`, que se sincroniza por Git).
+   - **Privacidad y PII:** trata con especial cuidado notas personales/sensibles (como `20 Areas/Personal y Finanzas.md` o datos salariales/personales en `10 Projects/Busqueda Empleo/`); no las envíes a servicios externos ni las expongas en resúmenes públicos sin permiso explícito.
    - Tras cambios estructurales, ejecuta `python3 .scripts/lint_vault.py` para validar integridad.
 
 ---

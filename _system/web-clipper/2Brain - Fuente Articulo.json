@@ -56,6 +56,6 @@
     }
   ],
   "triggers": [],
-  "noteNameFormat": "{{title|safe_name}}",
+  "noteNameFormat": "{{title|truncate:80|safe_name:windows}}",
   "path": "40 Sources"
 }

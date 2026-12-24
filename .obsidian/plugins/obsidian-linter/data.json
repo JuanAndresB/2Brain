@@ -70,7 +70,7 @@
       "date-created-source-of-truth": "frontmatter",
       "date-modified": true,
       "date-modified-key": "updated",
-      "date-modified-source-of-truth": "file system",
+      "date-modified-source-of-truth": "user or Linter edits",
       "format": "YYYY-MM-DD",
       "convert-to-utc": false,
       "update-on-file-contents-updated": "never"
@@ -299,6 +299,7 @@
   "additionalFileExtensions": [],
   "foldersToIgnore": [
     "40 Sources",
+    "60 Archive",
     "_system"
   ],
   "filesToIgnore": [],
@@ -307,9 +308,9 @@
   "lintCommands": [],
   "customRegexes": [],
   "commonStyles": {
-    "aliasArrayStyle": "single-line",
-    "tagArrayStyle": "single-line",
-    "defaultArrayStyle": "single-line",
+    "aliasArrayStyle": "multi-line",
+    "tagArrayStyle": "multi-line",
+    "defaultArrayStyle": "multi-line",
     "minimumNumberOfDollarSignsToBeAMathBlock": 2,
     "escapeCharacter": "\"",
     "removeUnnecessaryEscapeCharsForMultiLineArrays": false
